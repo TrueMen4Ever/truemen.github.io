@@ -7936,6 +7936,180 @@
 
 
   <script data-cfasync="false" src="https://bauval.org/14/745e9db9043dcf1a45f8cf1e5138a17d"></script>
+  <!-- COOKIE CONSENT POPUP -->
+<div id="privacy-popup"
+     class="position-fixed bottom-0 start-50 translate-middle-x bg-white border rounded-3 shadow p-4 m-2"
+     style="z-index: 1030; width: calc(100% - 24px); max-width: 500px;"
+     role="dialog"
+     aria-labelledby="privacy-title"
+     hidden>
+
+  <h5 id="privacy-title" class="fw-semibold mb-3">
+    Your privacy matters
+  </h5>
+
+  <p class="text-secondary small">
+    We use necessary storage to make this website work.
+    With your permission, advertising technologies may
+    also be used to display and measure advertisements.
+    You can accept or reject optional technologies below.
+  </p>
+
+  <p class="small">
+    <a href="#"
+       data-bs-toggle="modal"
+       data-bs-target="#privacyModal">
+      Privacy & Cookie Policy
+    </a>
+  </p>
+
+  <!-- ALWAYS VISIBLE OPTIONS -->
+  <div class="border-top pt-3 mt-3">
+
+    <div class="form-check mb-3">
+      <input class="form-check-input"
+             type="checkbox"
+             checked
+             disabled>
+      <label class="form-check-label small">
+        <strong>Necessary storage</strong><br>
+        Required for basic website functionality.
+      </label>
+    </div>
+
+    <div class="form-check mb-3">
+      <input class="form-check-input"
+             type="checkbox"
+             id="privacy-advertising"
+             checked>
+      <label class="form-check-label small"
+             for="privacy-advertising">
+        <strong>Advertising technologies</strong><br>
+        Allow advertising-related storage and technologies.
+      </label>
+    </div>
+
+  </div>
+
+  <!-- CONSENT BUTTONS -->
+  <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
+
+    <button class="btn btn-outline-primary flex-fill"
+            id="privacy-reject">
+      Reject optional
+    </button>
+
+    <button class="btn btn-primary flex-fill"
+            id="privacy-accept">
+      Accept options
+    </button>
+
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="border-top pt-3 mt-3 text-center">
+
+    <p class="small text-secondary mb-2">
+      Want to support us further? Just donate or
+      <a href="https://araplhn.org/4/51a9eb2e9ca84d7ef1e017226aa1ecad"
+         target="_blank"
+         rel="noopener noreferrer">
+        watch this ad
+      </a>.
+    </p>
+
+    <a href="https://ko-fi.com/truemen"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn btn-primary btn-sm">
+      Donate Now
+    </a>
+
+  </div>
+
+</div>
+
+<!-- REOPEN COOKIE SETTINGS -->
+<button id="privacy-reopen"
+        class="btn btn-outline-primary btn-sm position-fixed bottom-0 start-0 m-3"
+        style="z-index: 1020;"
+        hidden>
+  Cookie Settings
+</button>
+
+<script>
+(function () {
+
+  const KEY = "website_privacy_preferences_v1";
+
+  const popup = document.getElementById("privacy-popup");
+  const reopen = document.getElementById("privacy-reopen");
+  const advertising = document.getElementById("privacy-advertising");
+
+  function readChoice() {
+    try {
+      return JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function showPopup() {
+    const choice = readChoice();
+
+    advertising.checked = choice
+      ? choice.advertising === true
+      : true;
+
+    popup.hidden = false;
+    reopen.hidden = true;
+  }
+
+  function closePopup() {
+    popup.hidden = true;
+    reopen.hidden = false;
+  }
+
+  function saveChoice(allowAdvertising) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        necessary: true,
+        advertising: allowAdvertising,
+        savedAt: new Date().toISOString(),
+        version: 1
+      }));
+    } catch (e) {
+      alert("Your preference could not be saved.");
+      return;
+    }
+
+    closePopup();
+  }
+
+  document.getElementById("privacy-accept")
+    .addEventListener("click", function () {
+      saveChoice(true);
+    });
+
+  document.getElementById("privacy-reject")
+    .addEventListener("click", function () {
+      saveChoice(false);
+    });
+
+  reopen.addEventListener("click", showPopup);
+
+  const existingChoice = readChoice();
+
+  if (existingChoice &&
+      typeof existingChoice.advertising === "boolean") {
+    advertising.checked = existingChoice.advertising;
+    closePopup();
+  } else {
+    showPopup();
+  }
+
+})();
+</script>
 </body>
 
 </html>
