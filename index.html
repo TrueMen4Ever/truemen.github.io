@@ -1132,96 +1132,130 @@
 
 
 
-<div id="privacy-popup" role="dialog"
-     aria-modal="true"
+
+<!-- COOKIE CONSENT POPUP -->
+<div id="privacy-popup"
+     class="position-fixed bottom-0 start-50 translate-middle-x bg-white border rounded-3 shadow p-4 m-2"
+     style="z-index: 1090; width: calc(100% - 24px); max-width: 500px;"
+     role="dialog"
      aria-labelledby="privacy-title"
      hidden>
 
-  <h2 id="privacy-title">Your privacy matters</h2>
+  <h5 id="privacy-title" class="fw-semibold mb-3">
+    Your privacy matters
+  </h5>
 
-  <p>
+  <p class="text-secondary small">
     We use necessary storage to make this website work.
     With your permission, advertising technologies may
     also be used to display and measure advertisements.
-    You can choose your preferences below.
+    You can accept, reject or customize your preferences.
   </p>
 
-  <p>
-    <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy & Cookie Policy</a>
+  <p class="small">
+    <a href="#"
+       data-bs-toggle="modal"
+       data-bs-target="#privacyModal">
+      Privacy & Cookie Policy
+    </a>
   </p>
 
-  <div id="privacy-settings" hidden>
-    <label class="privacy-option">
-      <input type="checkbox" checked disabled>
-      <span>
+  <!-- CUSTOM SETTINGS -->
+  <div id="privacy-settings" class="border-top pt-3 mt-3" hidden>
+
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox"
+             checked disabled>
+      <label class="form-check-label small">
         <strong>Necessary storage</strong><br>
         Required for basic website functionality.
-      </span>
-    </label>
+      </label>
+    </div>
 
-    <label class="privacy-option">
-      <input type="checkbox" id="privacy-advertising">
-      <span>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox"
+             id="privacy-advertising">
+      <label class="form-check-label small"
+             for="privacy-advertising">
         <strong>Advertising technologies</strong><br>
         Allow advertising-related storage and technologies.
-      </span>
-    </label>
+      </label>
+    </div>
+
   </div>
 
-  <div class="privacy-actions" id="privacy-main-actions">
-    <button class="privacy-btn privacy-white"
+  <!-- MAIN BUTTONS -->
+  <div id="privacy-main-actions"
+       class="d-flex flex-column flex-sm-row gap-2 mt-3">
+
+    <button class="btn btn-outline-primary flex-fill"
             id="privacy-reject">
       Reject optional
     </button>
 
-    <button class="privacy-btn privacy-white"
+    <button class="btn btn-outline-primary flex-fill"
             id="privacy-customize">
       Customize
     </button>
 
-    <button class="privacy-btn privacy-blue"
+    <button class="btn btn-primary flex-fill"
             id="privacy-accept">
       Accept all
     </button>
+
   </div>
 
-  <div class="privacy-actions" id="privacy-settings-actions" hidden>
-    <button class="privacy-btn privacy-white"
+  <!-- SETTINGS BUTTONS -->
+  <div id="privacy-settings-actions"
+       class="d-flex gap-2 mt-3"
+       hidden>
+
+    <button class="btn btn-outline-primary flex-fill"
             id="privacy-back">
       Back
     </button>
 
-    <button class="privacy-btn privacy-blue"
+    <button class="btn btn-primary flex-fill"
             id="privacy-save">
       Save choices
     </button>
+
   </div>
 
-  <div id="privacy-support">
-  <p>
-    Want to support us further? Just donate or
-    <a href="https://araplhn.org/4/51a9eb2e9ca84d7ef1e017226aa1ecad"
+  <!-- SUPPORT -->
+  <div class="border-top pt-3 mt-3 text-center">
+
+    <p class="small text-secondary mb-2">
+      Want to support us further? Just donate or
+      <a href="https://araplhn.org/4/51a9eb2e9ca84d7ef1e017226aa1ecad"
+         target="_blank"
+         rel="noopener noreferrer">
+        watch this ad
+      </a>.
+    </p>
+
+    <a href="https://ko-fi.com/truemen"
        target="_blank"
-       rel="noopener noreferrer">
-      watch this ad
-    </a>.
-  </p>
+       rel="noopener noreferrer"
+       class="btn btn-primary btn-sm">
+      Donate Now
+    </a>
 
-  <a href="https://ko-fi.com/truemen"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="display:inline-block;background:#e8f0fe;color:#1967d2;padding:10px 15px;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none;">
-    Donate Now
-  </a>
-</div>
+  </div>
+
 </div>
 
-<button id="privacy-reopen" hidden>
+<!-- REOPEN SETTINGS -->
+<button id="privacy-reopen"
+        class="btn btn-outline-primary btn-sm position-fixed bottom-0 start-0 m-3"
+        style="z-index: 1080;"
+        hidden>
   Cookie Settings
 </button>
 
 <script>
 (function () {
+
   const KEY = "website_privacy_preferences_v1";
 
   const popup = document.getElementById("privacy-popup");
@@ -1264,9 +1298,7 @@
         version: 1
       }));
     } catch (e) {
-      // If storage is unavailable, do not claim
-      // that the preference has been saved.
-      alert("Your preference could not be saved. Please check your browser settings.");
+      alert("Your preference could not be saved.");
       return;
     }
 
@@ -1274,14 +1306,10 @@
   }
 
   document.getElementById("privacy-accept")
-    .addEventListener("click", function () {
-      saveChoice(true);
-    });
+    .addEventListener("click", () => saveChoice(true));
 
   document.getElementById("privacy-reject")
-    .addEventListener("click", function () {
-      saveChoice(false);
-    });
+    .addEventListener("click", () => saveChoice(false));
 
   document.getElementById("privacy-customize")
     .addEventListener("click", function () {
@@ -1312,8 +1340,10 @@
   } else {
     showPopup();
   }
+
 })();
 </script>
+
 
 
 
