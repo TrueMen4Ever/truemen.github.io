@@ -1270,6 +1270,20 @@
   cursor: pointer;
 }
 
+  /* Bootstrap privacy modal must appear above cookie popup */
+#privacyModal {
+    z-index: 10000002 !important;
+}
+
+.modal-backdrop {
+    z-index: 10000001 !important;
+}
+
+/* Keep cookie popup underneath the modal */
+#privacy-popup {
+    z-index: 9999999 !important;
+}
+
 @media(max-width: 480px) {
   #privacy-popup {
     bottom: 10px;
@@ -1352,14 +1366,22 @@
   </div>
 
   <div id="privacy-support">
-    <p>Want to support us further? Just donate or <a href="https://araplhn.org/4/51a9eb2e9ca84d7ef1e017226aa1ecad" target="_blank" >watch this ad</a>.</p>
-
-    <a href="https://ko-fi.com/truemen"
+  <p>
+    Want to support us further? Just donate or
+    <a href="https://araplhn.org/4/51a9eb2e9ca84d7ef1e017226aa1ecad"
        target="_blank"
        rel="noopener noreferrer">
-      Donate Now
-    </a>
-  </div>
+      watch this ad
+    </a>.
+  </p>
+
+  <a href="https://ko-fi.com/truemen"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display:inline-block;background:#e8f0fe;color:#1967d2;padding:10px 15px;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none;">
+    Donate Now
+  </a>
+</div>
 </div>
 
 <button id="privacy-reopen" hidden>
