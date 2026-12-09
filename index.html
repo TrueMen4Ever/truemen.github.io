@@ -1133,10 +1133,11 @@
 
 
 
+
 <!-- COOKIE CONSENT POPUP -->
 <div id="privacy-popup"
      class="position-fixed bottom-0 start-50 translate-middle-x bg-white border rounded-3 shadow p-4 m-2"
-     style="z-index: 1090; width: calc(100% - 24px); max-width: 500px;"
+     style="z-index: 1040; width: calc(100% - 24px); max-width: 500px;"
      role="dialog"
      aria-labelledby="privacy-title"
      hidden>
@@ -1149,7 +1150,7 @@
     We use necessary storage to make this website work.
     With your permission, advertising technologies may
     also be used to display and measure advertisements.
-    You can accept, reject or customize your preferences.
+    You can accept or reject optional technologies below.
   </p>
 
   <p class="small">
@@ -1160,8 +1161,8 @@
     </a>
   </p>
 
-  <!-- CUSTOM SETTINGS -->
-  <div id="privacy-settings" class="border-top pt-3 mt-3" hidden>
+  <!-- ALWAYS VISIBLE OPTIONS -->
+  <div class="border-top pt-3 mt-3">
 
     <div class="form-check mb-3">
       <input class="form-check-input" type="checkbox"
@@ -1184,40 +1185,17 @@
 
   </div>
 
-  <!-- MAIN BUTTONS -->
-  <div id="privacy-main-actions"
-       class="d-flex flex-column flex-sm-row gap-2 mt-3">
+  <!-- CONSENT BUTTONS -->
+  <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
 
     <button class="btn btn-outline-primary flex-fill"
             id="privacy-reject">
       Reject optional
     </button>
 
-    <button class="btn btn-outline-primary flex-fill"
-            id="privacy-customize">
-      Customize
-    </button>
-
     <button class="btn btn-primary flex-fill"
             id="privacy-accept">
       Accept all
-    </button>
-
-  </div>
-
-  <!-- SETTINGS BUTTONS -->
-  <div id="privacy-settings-actions"
-       class="d-flex gap-2 mt-3"
-       hidden>
-
-    <button class="btn btn-outline-primary flex-fill"
-            id="privacy-back">
-      Back
-    </button>
-
-    <button class="btn btn-primary flex-fill"
-            id="privacy-save">
-      Save choices
     </button>
 
   </div>
@@ -1248,7 +1226,7 @@
 <!-- REOPEN SETTINGS -->
 <button id="privacy-reopen"
         class="btn btn-outline-primary btn-sm position-fixed bottom-0 start-0 m-3"
-        style="z-index: 1080;"
+        style="z-index: 1030;"
         hidden>
   Cookie Settings
 </button>
@@ -1260,10 +1238,7 @@
 
   const popup = document.getElementById("privacy-popup");
   const reopen = document.getElementById("privacy-reopen");
-  const settings = document.getElementById("privacy-settings");
   const advertising = document.getElementById("privacy-advertising");
-  const mainActions = document.getElementById("privacy-main-actions");
-  const settingsActions = document.getElementById("privacy-settings-actions");
 
   function readChoice() {
     try {
@@ -1274,14 +1249,10 @@
   }
 
   function showPopup() {
-    popup.hidden = false;
-    reopen.hidden = true;
-    settings.hidden = true;
-    mainActions.hidden = false;
-    settingsActions.hidden = true;
-
     const choice = readChoice();
     advertising.checked = choice?.advertising === true;
+    popup.hidden = false;
+    reopen.hidden = true;
   }
 
   function closePopup() {
@@ -1306,28 +1277,13 @@
   }
 
   document.getElementById("privacy-accept")
-    .addEventListener("click", () => saveChoice(true));
+    .addEventListener("click", function () {
+      saveChoice(true);
+    });
 
   document.getElementById("privacy-reject")
-    .addEventListener("click", () => saveChoice(false));
-
-  document.getElementById("privacy-customize")
     .addEventListener("click", function () {
-      settings.hidden = false;
-      mainActions.hidden = true;
-      settingsActions.hidden = false;
-    });
-
-  document.getElementById("privacy-back")
-    .addEventListener("click", function () {
-      settings.hidden = true;
-      mainActions.hidden = false;
-      settingsActions.hidden = true;
-    });
-
-  document.getElementById("privacy-save")
-    .addEventListener("click", function () {
-      saveChoice(advertising.checked);
+      saveChoice(false);
     });
 
   reopen.addEventListener("click", showPopup);
@@ -1344,7 +1300,18 @@
 })();
 </script>
 
+<!-- KEEP YOUR EXISTING PRIVACY MODAL HTML BELOW -->
 
+
+<style>
+  #privacyModal {
+    z-index: 20000000 !important;
+  }
+
+  .modal-backdrop {
+    z-index: 19999999 !important;
+  }
+</style>
 
 
 
