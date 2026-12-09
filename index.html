@@ -1134,10 +1134,11 @@
 
 
 
+
 <!-- COOKIE CONSENT POPUP -->
 <div id="privacy-popup"
      class="position-fixed bottom-0 start-50 translate-middle-x bg-white border rounded-3 shadow p-4 m-2"
-     style="z-index: 1040; width: calc(100% - 24px); max-width: 500px;"
+     style="z-index: 1030; width: calc(100% - 24px); max-width: 500px;"
      role="dialog"
      aria-labelledby="privacy-title"
      hidden>
@@ -1165,8 +1166,10 @@
   <div class="border-top pt-3 mt-3">
 
     <div class="form-check mb-3">
-      <input class="form-check-input" type="checkbox"
-             checked disabled>
+      <input class="form-check-input"
+             type="checkbox"
+             checked
+             disabled>
       <label class="form-check-label small">
         <strong>Necessary storage</strong><br>
         Required for basic website functionality.
@@ -1174,8 +1177,10 @@
     </div>
 
     <div class="form-check mb-3">
-      <input class="form-check-input" type="checkbox"
-             id="privacy-advertising">
+      <input class="form-check-input"
+             type="checkbox"
+             id="privacy-advertising"
+             checked>
       <label class="form-check-label small"
              for="privacy-advertising">
         <strong>Advertising technologies</strong><br>
@@ -1195,7 +1200,7 @@
 
     <button class="btn btn-primary flex-fill"
             id="privacy-accept">
-      Accept all
+      Accept options
     </button>
 
   </div>
@@ -1223,10 +1228,10 @@
 
 </div>
 
-<!-- REOPEN SETTINGS -->
+<!-- REOPEN COOKIE SETTINGS -->
 <button id="privacy-reopen"
         class="btn btn-outline-primary btn-sm position-fixed bottom-0 start-0 m-3"
-        style="z-index: 1030;"
+        style="z-index: 1020;"
         hidden>
   Cookie Settings
 </button>
@@ -1250,7 +1255,11 @@
 
   function showPopup() {
     const choice = readChoice();
-    advertising.checked = choice?.advertising === true;
+
+    advertising.checked = choice
+      ? choice.advertising === true
+      : true;
+
     popup.hidden = false;
     reopen.hidden = true;
   }
@@ -1292,6 +1301,7 @@
 
   if (existingChoice &&
       typeof existingChoice.advertising === "boolean") {
+    advertising.checked = existingChoice.advertising;
     closePopup();
   } else {
     showPopup();
@@ -1300,18 +1310,6 @@
 })();
 </script>
 
-<!-- KEEP YOUR EXISTING PRIVACY MODAL HTML BELOW -->
-
-
-<style>
-  #privacyModal {
-    z-index: 20000000 !important;
-  }
-
-  .modal-backdrop {
-    z-index: 19999999 !important;
-  }
-</style>
 
 
 
